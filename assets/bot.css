@@ -10,10 +10,10 @@
 }
 .mid-bot *, .mid-bot *::before, .mid-bot *::after { box-sizing: border-box; }
 
-/* Launcher: stacked above the WhatsApp float (bottom-6 right-6, 56px) */
+/* Launcher: pojok kanan bawah (tombol WA melayang sudah dihapus) */
 .mid-bot-launcher {
     position: fixed; right: 1.5rem; z-index: 60;
-    bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    bottom: calc(1.5rem + env(safe-area-inset-bottom));
     width: 56px; height: 56px; border-radius: 999px;
     background: var(--mb-ink); color: var(--mb-cream);
     border: 1px solid var(--mb-ink); cursor: pointer;
@@ -41,9 +41,9 @@
 /* Panel */
 .mid-bot-panel {
     position: fixed; right: 1.5rem; z-index: 60;
-    bottom: calc(10rem + env(safe-area-inset-bottom));
+    bottom: calc(5.75rem + env(safe-area-inset-bottom));
     width: 368px; max-width: calc(100vw - 2rem);
-    height: min(560px, calc(100dvh - 11.5rem));
+    height: min(560px, calc(100dvh - 7.25rem));
     background: var(--mb-paper); border: 1px solid var(--mb-hairline);
     border-radius: 22px; overflow: hidden;
     display: flex; flex-direction: column;
@@ -169,16 +169,16 @@
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* Mobile: align with the WhatsApp float (right 1.25rem, bottom 1.25rem + safe-area) */
+/* Mobile: pojok kanan bawah + safe-area */
 @media (max-width: 640px) {
     .mid-bot-launcher {
         right: 1.25rem;
-        bottom: calc(5.5rem + env(safe-area-inset-bottom));
+        bottom: calc(1.25rem + env(safe-area-inset-bottom));
     }
     .mid-bot-panel {
         left: 0.75rem; right: 0.75rem; width: auto; max-width: none;
-        bottom: calc(9.75rem + env(safe-area-inset-bottom));
-        height: min(560px, calc(100dvh - 11rem));
+        bottom: calc(5.5rem + env(safe-area-inset-bottom));
+        height: min(560px, calc(100dvh - 6.75rem));
     }
     .mid-bot-launcher .mid-bot-tip { display: none; }
 }
