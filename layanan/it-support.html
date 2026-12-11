@@ -123,6 +123,19 @@
                 transition-duration: 0.01ms !important;
             }
         }
+
+        /* Mobile friendly (<=640px): headline proporsional, target ketuk, teks terbaca */
+        @media (max-width: 640px) {
+            main h1.font-heading { font-size: clamp(36px, 10.5vw, 44px); line-height: 1.08; }
+            main h2.font-heading { font-size: clamp(29px, 8.4vw, 34px); line-height: 1.12; }
+            main h3.font-heading { font-size: 21px; line-height: 1.2; }
+            main > section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+            main p.text-sm, main li.text-sm, footer p.text-sm { font-size: 15.5px; line-height: 1.65; }
+            select.input { padding-right: 44px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+            img { max-width: 100%; height: auto; }
+            section[id] { scroll-margin-top: 88px; }
+            a[href^="https://wa.me"].fixed { bottom: calc(1.25rem + env(safe-area-inset-bottom)); right: 1.25rem; }
+        }
     </style>
 
 <!-- Open Graph / Card Preview Social Media -->
