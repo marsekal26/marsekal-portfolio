@@ -85,8 +85,9 @@
             id: 'portofolio', chip: 'Lihat portofolio',
             keys: ['portofolio', 'contoh', 'hasil', 'karya', 'project', 'proyek', 'testimoni'],
             answer: 'Contoh pekerjaan kami bisa dilihat di section Portofolio — ada landing page gym & alat fitness, ' +
-                'klinik kecantikan, bengkel mobil, bimbel, dan lainnya, lengkap dengan tampilannya.',
-            action: { label: 'Buka Portofolio', href: PORTFOLIO_LINK, ink: true }
+                'klinik kecantikan, bengkel mobil, bimbel, dan lainnya, lengkap dengan tampilannya. ' +
+                'Saya arahkan ke sana sekarang.',
+            action: { label: 'Lihat Portofolio', portfolio: true, ink: true }
         },
         {
             id: 'maps',
@@ -243,18 +244,44 @@
         bubble.appendChild(document.createTextNode(text));
         if (action) {
             bubble.appendChild(document.createElement('br'));
-            var a = el('a', 'mid-bot-action' + (action.ink ? ' mid-bot-action-ink' : ''));
-            a.href = action.href;
-            if (action.wa) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-            if (action.wa) a.appendChild(icon('wa'));
-            a.appendChild(document.createTextNode(action.label));
-            if (!action.wa) a.addEventListener('click', closePanel);
-            bubble.appendChild(a);
+            if (action.portfolio) {
+                var btn = el('button', 'mid-bot-action mid-bot-action-ink', action.label);
+                btn.type = 'button';
+                btn.addEventListener('click', goToPortfolio);
+                bubble.appendChild(btn);
+            } else {
+                var a = el('a', 'mid-bot-action' + (action.ink ? ' mid-bot-action-ink' : ''));
+                a.href = action.href;
+                if (action.wa) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+                if (action.wa) a.appendChild(icon('wa'));
+                a.appendChild(document.createTextNode(action.label));
+                bubble.appendChild(a);
+            }
         }
         row.appendChild(bubble);
         msgs.appendChild(row);
         scrollDown();
         return row;
+    }
+
+    /* Arahkan ke section portofolio: tutup panel, lalu smooth-scroll.
+       Di halaman layanan (tanpa #portofolio) navigasi ke homepage section-nya. */
+    var portfolioTimer = null;
+    function cancelPortfolioTimer() {
+        if (portfolioTimer) { window.clearTimeout(portfolioTimer); portfolioTimer = null; }
+    }
+    function goToPortfolio() {
+        cancelPortfolioTimer();
+        var target = document.getElementById('portofolio');
+        closePanel(false); /* jangan refocus launcher — fokusnya melawan scroll */
+        if (!target) { window.location.href = PORTFOLIO_LINK; return; }
+        target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+        if (window.history && history.replaceState) {
+            history.replaceState(null, '', '#portofolio');
+        }
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        window.setTimeout(function () { target.focus({ preventScroll: true }); },
+            reducedMotion ? 60 : 750);
     }
 
     function botReply(item) {
@@ -270,10 +297,17 @@
         window.setTimeout(function () {
             typingRow.remove();
             addBubble('bot', item.answer, item.action);
+            /* Jawaban portofolio: arahkan otomatis sesaat setelah jawaban tampil,
+               kecuali pengunjung berinteraksi lagi (timer dibatalkan di ask/close/input). */
+            if (item.action && item.action.portfolio) {
+                cancelPortfolioTimer();
+                portfolioTimer = window.setTimeout(goToPortfolio, reducedMotion ? 900 : 1400);
+            }
         }, reducedMotion ? 60 : 650);
     }
 
     function ask(text, preset) {
+        cancelPortfolioTimer();
         addBubble('user', text);
         botReply(preset || findAnswer(text));
     }
@@ -285,6 +319,8 @@
         input.value = '';
         ask(text);
     });
+    /* Pengunjung mulai mengetik = batalkan arah otomatis ke portofolio */
+    input.addEventListener('input', cancelPortfolioTimer);
 
     /* ---------- Buka / tutup panel ---------- */
     var isOpen = false;
@@ -304,13 +340,14 @@
         }
         window.setTimeout(function () { input.focus(); }, reducedMotion ? 0 : 220);
     }
-    function closePanel() {
+    function closePanel(refocus) {
+        cancelPortfolioTimer();
         isOpen = false;
         panel.classList.remove('mid-bot-open');
         launcher.setAttribute('aria-expanded', 'false');
         launcher.setAttribute('aria-label', 'Buka asisten virtual Marsekal ID');
         window.setTimeout(function () { if (!isOpen) panel.hidden = true; }, reducedMotion ? 0 : 210);
-        launcher.focus();
+        if (refocus !== false) launcher.focus();
     }
     launcher.addEventListener('click', function () { isOpen ? closePanel() : openPanel(); });
     /* Deep-link: ?bot=open membuka panel otomatis (mis. dari iklan/tautan kampanye) */
