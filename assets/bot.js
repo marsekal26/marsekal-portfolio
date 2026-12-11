@@ -50,11 +50,11 @@
             id: 'harga', chip: 'Berapa harganya?',
             keys: ['harga', 'harganya', 'biaya', 'tarif', 'budget', 'berapa harga', 'berapa biaya', 'paket harga'],
             answer: 'Harga layanan utama kami:\n' +
-                '• Landing Page Sales — Rp 450.000\n' +
+                '• Landing Page Sales — Rp 500.000\n' +
                 '• Website Company Profile — Rp 1.200.000\n' +
                 '• Custom Software & API — Rp 2.500.000\n' +
-                '• Google Maps & Local SEO — Rp 500.000\n' +
-                '• AI Agent Chatbot 24/7 — Rp 1.500.000\n\n' +
+                '• Google Maps & Local SEO — Rp 250.000\n' +
+                '• AI Agent Chatbot 24/7 — Rp 350.000\n\n' +
                 'Tambahan opsional: integrasi form booking & WhatsApp auto message +Rp 300.000, ' +
                 'optimasi SEO schema markup +Rp 400.000, garansi maintenance 3 bulan +Rp 500.000. ' +
                 'Ada kalkulator estimasi di halaman utama untuk menghitung kebutuhan Anda.',
@@ -78,7 +78,7 @@
                 '• Landing page — 2–3 hari kerja\n' +
                 '• Google Maps & Local SEO — 3 hari kerja\n' +
                 '• Website company profile — 5 hari kerja\n' +
-                '• AI Agent Chatbot — 5 hari kerja\n' +
+                '• AI Agent Chatbot — 3 hari kerja\n' +
                 '• Custom software — 5–10 hari kerja, tergantung kompleksitas fitur'
         },
         {
@@ -91,7 +91,7 @@
         {
             id: 'maps',
             keys: ['google maps', 'maps', 'gbp', 'profil bisnis', 'local seo', 'muncul di google', 'peringkat', 'ranking', 'nomor 1'],
-            answer: 'Layanan Google Maps & Local SEO (Rp 500.000, ±3 hari kerja) merapikan profil bisnis Anda ' +
+            answer: 'Layanan Google Maps & Local SEO (Rp 250.000, ±3 hari kerja) merapikan profil bisnis Anda ' +
                 'supaya mudah ditemukan pelanggan di sekitar: data usaha, kategori, kata kunci, foto, jam buka, ' +
                 'dan tombol telepon/rute/chat.\n\n' +
                 'Kami tidak menjanjikan peringkat nomor 1 karena itu ditentukan Google — yang kami pastikan ' +
@@ -101,7 +101,7 @@
         {
             id: 'chatbot',
             keys: ['chatbot', 'ai agent', 'bot wa', 'otomatis', 'auto reply', 'balas chat'],
-            answer: 'AI Agent Chatbot 24/7 (Rp 1.500.000, ±5 hari kerja) dihubungkan ke WhatsApp bisnis Anda ' +
+            answer: 'AI Agent Chatbot 24/7 (Rp 350.000, ±3 hari kerja) dihubungkan ke WhatsApp bisnis Anda ' +
                 'dan dilatih sesuai data produk/jasa Anda. Chatbot menjawab pertanyaan calon pembeli secara ' +
                 'otomatis 24 jam, menjawab FAQ, dan membantu kualifikasi leads — termasuk saat Anda tidur.',
             action: WA_ACTION
@@ -110,7 +110,7 @@
             id: 'website',
             keys: ['website', 'landing page', 'company profile', 'toko online', 'situs'],
             answer: 'Pilihan website kami:\n' +
-                '• Landing Page Sales — Rp 450.000 (±3 hari kerja), fokus mendatangkan chat/order\n' +
+                '• Landing Page Sales — Rp 500.000 (±3 hari kerja), fokus mendatangkan chat/order\n' +
                 '• Website Company Profile — Rp 1.200.000 (±5 hari kerja), profil usaha lengkap\n\n' +
                 'Bisa ditambah integrasi form booking & WhatsApp auto message (+Rp 300.000).',
             action: WA_ACTION
