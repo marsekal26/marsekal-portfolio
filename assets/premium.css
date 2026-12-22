@@ -78,3 +78,6 @@ main>section:first-child h1>.split-word{color:#fff!important}
 main>section:first-child h1 .marker .split-word{color:var(--gold2)!important}
 main>section:first-child h1>.split-word>span{color:#fff!important}
 main>section:first-child h1 .marker .split-word>span{color:var(--gold2)!important}
+.lottie-fitur{width:76px;height:76px;margin:4px 0 2px}
+.lottie-fitur svg{width:100%;height:100%}
+.lottie-fallback{width:56px;height:56px;color:var(--gold2)}
