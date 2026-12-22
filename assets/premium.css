@@ -166,3 +166,5 @@ main>section:first-child p{max-width:680px;text-wrap:pretty}
 .hero-services>*{min-width:0;overflow:hidden}.hero-services span{overflow-wrap:anywhere}.hero-stats>*{min-width:0}.hero-stats span{overflow-wrap:break-word}
 
 #vanta-hero{background:radial-gradient(circle at 85% 15%,rgba(244,114,182,.35),transparent 34%),radial-gradient(circle at 10% 90%,rgba(220,38,38,.16),transparent 30%),#e7f6ec;opacity:.9}#vanta-hero canvas{opacity:.55}
+
+.gsap-word{display:inline-block;will-change:transform,opacity}
