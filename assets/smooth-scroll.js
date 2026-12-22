@@ -128,6 +128,7 @@
     });
   }
 
+  function startLoad() {
   Promise.all([
     lightMode ? Promise.resolve(false) : load('https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js'),
     load('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js').then(function () {
@@ -174,4 +175,12 @@
       }, { once: true });
     }
   });
+  }
+  var started = false;
+  function kick() { if (started) return; started = true; startLoad(); }
+  ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (e) {
+    window.addEventListener(e, kick, { once: true, passive: true });
+  });
+  if ('requestIdleCallback' in window) requestIdleCallback(kick, { timeout: 3500 });
+  else setTimeout(kick, 2500);
 })();

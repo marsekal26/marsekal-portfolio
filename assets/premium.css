@@ -188,3 +188,48 @@ html.lenis,html.lenis body{height:auto}
  header,.bottom-nav{box-shadow:0 4px 14px rgba(6,118,71,.10)!important}
 }
 @media(pointer:coarse){.card-hover:hover{transform:none!important}}
+
+/* Folder portofolio */
+.folder-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 20px;max-width:980px;margin:0 auto}
+@media(min-width:900px){.folder-grid{grid-template-columns:repeat(3,1fr);gap:36px 28px}}
+.folder-card{perspective:900px}
+.folder{position:relative;display:block;width:100%;aspect-ratio:1.35;border:0;background:none;cursor:pointer;padding:0;text-align:left;font-family:inherit}
+.folder-back{position:absolute;inset:12% 0 0;background:linear-gradient(180deg,#b9bdb9,#9aa39c);border-radius:18px}
+.folder-back::before{content:"";position:absolute;top:-14%;left:0;width:46%;height:22%;background:inherit;border-radius:14px 18px 0 0}
+.folder-paper{position:absolute;left:7%;right:7%;top:10%;height:72%;background:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.14);overflow:hidden;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.folder-paper img{width:100%;height:100%;object-fit:cover;display:block}
+.paper-2{left:10%;right:10%;top:13%;background:#fdf7f7;z-index:1}
+.paper-1{z-index:2}
+.folder-front{position:absolute;inset:24% 0 0;z-index:3;border-radius:16px;background:linear-gradient(180deg,#c3c8c3,#a7aea8);box-shadow:0 14px 28px rgba(20,40,30,.18),inset 0 1px 0 rgba(255,255,255,.7);transform-origin:bottom center;transition:transform .55s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.folder-green .folder-front{background:linear-gradient(180deg,#9fd8b4,#5da87c)}
+.folder-green .folder-back{background:#7fc49a}
+.folder-pink .folder-front{background:linear-gradient(180deg,#f6c3d4,#e58bab)}
+.folder-pink .folder-back{background:#eda9c0}
+.folder-red .folder-front{background:linear-gradient(180deg,#f0a49c,#d95f55)}
+.folder-red .folder-back{background:#e58a80}
+.folder-label{font-weight:800;font-size:clamp(15px,2.4vw,20px);color:#17352a;line-height:1.15}
+.folder-sub{font-size:12px;color:rgba(20,50,40,.75);margin-top:3px}
+.folder-badge{position:absolute;top:12px;left:14px;background:rgba(255,255,255,.85);color:#17603f;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px}
+.folder-open-hint{font-size:10px;font-weight:700;color:rgba(20,50,40,.55);margin-top:8px}
+.folder:hover .folder-front,.folder:focus-visible .folder-front,.folder-card.open .folder-front{transform:rotateX(-22deg) translateY(6px)}
+.folder:hover .paper-1,.folder:focus-visible .paper-1,.folder-card.open .paper-1{transform:translateY(-20%) rotate(-2deg)}
+.folder:hover .paper-2,.folder-card.open .paper-2{transform:translateY(-13%) rotate(2.5deg)}
+.folder-detail{margin-top:14px;background:#fff;border:1px solid #dfe9e1;border-radius:16px;padding:18px;box-shadow:0 10px 24px rgba(20,40,30,.08);animation:folderDetail .4s cubic-bezier(.22,1,.36,1)}
+.folder-detail h3{font-weight:800;color:#14532d;margin-bottom:6px}
+.folder-detail p{font-size:14px;color:#52665a;line-height:1.6}
+.folder-meta{font-weight:700;color:#c2413a!important;margin-top:8px}
+.folder-link{display:inline-flex;margin-top:12px;background:#15803d;color:#fff;font-weight:700;padding:10px 16px;border-radius:999px;min-height:44px;align-items:center}
+@keyframes folderDetail{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.folder-grid{gap:22px 12px}.folder-front{padding:12px}.folder-badge{display:none}}
+@media(prefers-reduced-motion:reduce){.folder-paper,.folder-front,.folder-detail{transition:none;animation:none}}
+.skip-link{position:absolute;left:-9999px;top:0;background:#14532d;color:#fff;padding:12px 18px;z-index:100;border-radius:0 0 12px 0;font-weight:700}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid #d81b60;outline-offset:2px}
+.folder-front{inset:30% 0 0}
+.folder-paper{top:5%;height:66%}
+.paper-2{top:8%}
+.folder-front{inset:38% 0 0}
+.folder-paper{top:2%;height:72%}
+.paper-2{top:5%}
+.folder-paper img{object-position:center 30%}
+.folder:hover .paper-1,.folder-card.open .paper-1{transform:translateY(-16%) rotate(-2deg)}
