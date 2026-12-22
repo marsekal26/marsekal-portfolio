@@ -144,7 +144,7 @@ footer{background:var(--green-dark)!important;color:#dcfce7!important}footer a{c
 
 /* Split reveal jelas 22 Des: mulai saat hero terlihat, stagger lambat, replay saat scroll balik */
 .split-word{padding-bottom:.16em;margin-bottom:-.16em}
-.split-word>span{transform:translateY(125%) rotate(2deg);opacity:0;filter:blur(3px);will-change:transform,opacity,filter}
+.split-word>span{transform:translateY(125%) rotate(2deg);opacity:0;filter:blur(3px)}
 .split-in .split-word>span{transform:translateY(0) rotate(0);opacity:1;filter:blur(0)}
 @media(prefers-reduced-motion:reduce){.split-word>span{transition:none!important;transform:none!important;opacity:1!important;filter:none!important}}
 
@@ -167,7 +167,7 @@ main>section:first-child p{max-width:680px;text-wrap:pretty}
 
 #vanta-hero{background:radial-gradient(circle at 85% 15%,rgba(244,114,182,.35),transparent 34%),radial-gradient(circle at 10% 90%,rgba(220,38,38,.16),transparent 30%),#e7f6ec;opacity:.9}#vanta-hero canvas{opacity:.55}
 
-.gsap-word{display:inline-block;will-change:transform,opacity}
+.gsap-word{display:inline-block}
 
 /* Lenis smooth scroll */
 html.lenis,html.lenis body{height:auto}
@@ -178,3 +178,13 @@ html.lenis,html.lenis body{height:auto}
 /* Label statistik mobile tidak patah tengah kata */
 .hero-stats .stat-label-line{display:block;white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none}
 @media(max-width:480px){.hero-stats{gap:4px!important}.hero-stats>div{padding-left:2px!important;padding-right:2px!important}.hero-stats .stat-label-long{font-size:8px;letter-spacing:-.04em}}
+
+/* Optimasi scroll 22 Des: mobile ringan, tanpa layer permanen/shadow berat */
+@media(max-width:768px){
+ .card,.card-hover:hover,#portofolio img,main>section:first-child img,main>section:first-child .card{box-shadow:0 6px 18px rgba(6,118,71,.08)!important}
+ .card-hover{transition:none!important}
+ .split-word>span{filter:none!important}
+ #vanta-hero{opacity:.75}
+ header,.bottom-nav{box-shadow:0 4px 14px rgba(6,118,71,.10)!important}
+}
+@media(pointer:coarse){.card-hover:hover{transform:none!important}}

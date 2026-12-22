@@ -3,6 +3,10 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+  var smallScreen = window.matchMedia('(max-width: 768px)').matches;
+  var lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+  var lightMode = coarsePointer || smallScreen || lowPower;
   var lenis = null;
   var rafId = null;
 
@@ -101,28 +105,31 @@
   function initHeadings() {
     if (!window.gsap || !window.ScrollTrigger) return;
     window.gsap.registerPlugin(window.ScrollTrigger);
+    window.ScrollTrigger.config({ limitCallbacks: true, ignoreMobileResize: true });
     document.querySelectorAll('main h2').forEach(function (heading) {
       var words = splitWords(heading);
       if (!words.length) return;
       window.gsap.fromTo(words,
-        { y: 24, opacity: 0, rotate: 1.5 },
+        { y: lightMode ? 14 : 24, opacity: 0, rotate: lightMode ? 0 : 1.5 },
         {
           y: 0,
           opacity: 1,
           rotate: 0,
-          duration: 0.7,
-          stagger: 0.06,
+          duration: lightMode ? 0.45 : 0.7,
+          stagger: lightMode ? 0.025 : 0.06,
+          overwrite: 'auto',
+          onStart: function () { words.forEach(function (w) { w.style.willChange = 'transform, opacity'; }); },
           ease: 'power3.out',
           scrollTrigger: { trigger: heading, start: 'top 88%', once: true },
           onComplete: function () {
-            window.gsap.set(words, { clearProps: 'transform,opacity' });
+            window.gsap.set(words, { clearProps: 'transform,opacity,willChange' });
           }
         });
     });
   }
 
   Promise.all([
-    load('https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js'),
+    lightMode ? Promise.resolve(false) : load('https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js'),
     load('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js').then(function () {
       return load('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js');
     })
@@ -130,7 +137,7 @@
     if (window.Lenis) {
       try {
         lenis = new window.Lenis({
-          lerp: 0.09,
+          lerp: 0.11,
           smoothWheel: true,
           syncTouch: false,
           anchors: false,
@@ -151,7 +158,7 @@
     if (lenis && window.gsap && window.ScrollTrigger) {
       lenis.on('scroll', window.ScrollTrigger.update);
       window.gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
-      window.gsap.ticker.lagSmoothing(0);
+      window.gsap.ticker.lagSmoothing(500, 33);
       window.ScrollTrigger.refresh();
     } else if (lenis) {
       var raf = function (time) {
