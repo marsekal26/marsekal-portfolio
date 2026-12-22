@@ -35,6 +35,7 @@
     /* ---------- Basis pengetahuan FAQ (sesuai isi website) ---------- */
     var WA_ACTION = { label: 'Chat WhatsApp', href: WA_LINK, wa: true };
     var FAQ = [
+    { chip: 'Paket Ekspor', q: ['paket ekspor','pt perorangan','katalog pdf','logo ekspor','website ekspor'], a: 'Paket Ekspor: PT Perorangan Rp650.000, Website Ekspor Rp850.000, Katalog PDF Rp300.000, Logo Rp300.000, Lengkap Rp1.990.000. Rincian: layanan/paket-ekspor.html. Tanpa janji buyer/persetujuan instansi.' },
         {
             id: 'layanan', chip: 'Layanan apa saja?',
             keys: ['layanan', 'jasa', 'service', 'bisa apa', 'menawarkan', 'apa saja', 'fitur'],
