@@ -33,3 +33,5 @@ footer{background:var(--navy)!important;color:#dbe7f5!important}footer a{color:#
 .bottom-nav a{min-width:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:768px){body{padding-bottom:84px!important}.mid-bot-launcher{bottom:calc(92px + env(safe-area-inset-bottom))!important;right:1rem!important}.mid-bot-panel{bottom:calc(160px + env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 176px)!important}main>section:first-child{padding-top:2.5rem!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header .font-heading{color:#fff!important}main>section:first-child .card .text-brand-secondary,main>section:first-child .card .text-brand-mutedfg{color:#526174!important}main>section:first-child .card .text-brand-primary{color:#0d2a4a!important}
