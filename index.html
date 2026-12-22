@@ -182,7 +182,7 @@
 }
 </script>
 
-    <link rel="stylesheet" href="/assets/bot.css"><link rel="stylesheet" href="assets/premium.css?v=20261222">
+    <link rel="stylesheet" href="/assets/bot.css"><link rel="stylesheet" href="assets/premium.css?v=20261222d">
 <style id="app-shell-2026">
 @media(max-width:768px){body{max-width:480px;margin:0 auto;box-shadow:0 0 0 1px rgba(27,24,20,.12);padding-bottom:76px}header{max-width:480px;margin:0 auto}.bottom-nav{display:flex!important}}
 .bottom-nav{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);z-index:60;background:#1D1814;color:#FFF4E6;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
@@ -272,8 +272,8 @@
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
 
                     <!-- Main Headline -->
-                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-heading text-brand-foreground leading-tight">
-                        Bisnis lokal terlihat.<br><span class="text-brand-accent">Brand ekspor siap ditawarkan.</span>
+                    <h1 data-split-reveal class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-heading text-brand-foreground leading-tight">
+                        Bisnis lokal terlihat.<br><span class="text-brand-accent marker">Brand ekspor siap ditawarkan.</span>
                     </h1>
 
                     <!-- Subheadline -->
@@ -380,17 +380,6 @@
     <!-- SECTION: PROOF (BARU — pola Trust & Authority + Conversion) -->
     <section id="proof" class="py-14 bg-white border-y border-brand-border scroll-mt-24" aria-label="Bukti dan rekam jejak">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p class="text-center text-xs font-bold uppercase tracking-widest text-brand-mutedfg mb-8">Rekam jejak di berbagai sektor bisnis</p>
-
-            <!-- Client / project wordmarks — nama-nama yang disebut di portofolio file asli -->
-            <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 mb-10">
-                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-brand-primary">NEVALIS <span class="text-brand-accent">GROUP</span></span>
-                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-brand-primary">UNIQ <span class="text-brand-accent">MOTORS</span></span>
-                <span class="font-heading font-bold text-xl md:text-2xl text-brand-primary">Les Renang Online</span>
-                <span class="font-heading font-bold text-xl md:text-2xl text-brand-primary">Medusa.js</span>
-                <span class="font-heading font-bold text-xl md:text-2xl text-brand-primary">AGC Anime</span>
-            </div>
-
             <!-- Trust badges — hanya fakta dari file asli, tanpa angka baru -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="flex items-center gap-3 rounded-xl border border-brand-border bg-brand-background px-5 py-4">
@@ -643,12 +632,12 @@
     <section id="paket-ekspor" class="py-20 bg-white border-y border-brand-border scroll-mt-24"><div class="max-w-6xl mx-auto px-5">
 <p class="font-bold text-brand-accent">PAKET EKSPOR</p><h2 class="font-heading">Legalitas, website, katalog, dan logo dalam satu alur.</h2>
 <p class="max-w-3xl mt-4">Untuk UMKM yang menyiapkan dokumen dan materi penawaran ke buyer luar negeri. Tanpa janji buyer atau persetujuan instansi.</p>
-<div class="grid md:grid-cols-2 gap-5 mt-8">
-<article class="border rounded-xl p-6"><h3 class="font-heading">PT Perorangan</h3><p class="text-3xl font-bold mt-3">Rp650.000</p><p>Surat Pernyataan Pendirian, Sertifikat AHU, NPWP Badan, NIB, maks. 10 KBLI. 5 hari kerja, revisi 1x.</p></article>
-<article class="border rounded-xl p-6"><h3 class="font-heading">Website Ekspor</h3><p class="text-3xl font-bold mt-3">Rp850.000</p><p>Maks. 5 halaman, domain .com dan hosting tahun pertama, SSL, 5 email bisnis, maintenance bug/uptime 1 tahun. 7 hari kerja, revisi 2x.</p></article>
-<article class="border rounded-xl p-6"><h3 class="font-heading">Katalog PDF</h3><p class="text-3xl font-bold mt-3">Rp300.000</p><p>Maks. 8 halaman siap kirim. Tambahan Rp35.000/halaman. 4 hari kerja, revisi 2x.</p></article>
-<article class="border rounded-xl p-6"><h3 class="font-heading">Profesional Logo</h3><p class="text-3xl font-bold mt-3">Rp300.000</p><p>2 konsep, makna logo, mockup, kartu nama. 2 hari kerja, revisi 3x.</p></article>
-</div><div class="mt-6 p-6 rounded-xl bg-[#1D1814] text-[#FFF4E6]"><h3 class="font-heading">Paket Lengkap Ekspor — Rp1.990.000</h3><p>Semua komponen, 14 hari kerja bertahap. Pengecualian: virtual office, izin khusus, foto produk, cetak, HAKI.</p><p class="mt-4"><a class="underline font-bold" href="layanan/paket-ekspor.html">Lihat rincian Paket Ekspor</a> · <a class="underline font-bold" href="https://fastwork.id/user/temumaps/business-71889441" target="_blank" rel="noopener">Order di Fastwork</a></p></div>
+<div class="ekspor-grid grid md:grid-cols-2 gap-5 mt-8">
+<article class="ekspor-card"><h3 class="font-heading">PT Perorangan</h3><p class="text-3xl font-bold mt-3">Rp650.000</p><p>Surat Pernyataan Pendirian, Sertifikat AHU, NPWP Badan, NIB, maks. 10 KBLI. 5 hari kerja, revisi 1x.</p></article>
+<article class="ekspor-card"><h3 class="font-heading">Website Ekspor</h3><p class="text-3xl font-bold mt-3">Rp850.000</p><p>Maks. 5 halaman, domain .com dan hosting tahun pertama, SSL, 5 email bisnis, maintenance bug/uptime 1 tahun. 7 hari kerja, revisi 2x.</p></article>
+<article class="ekspor-card"><h3 class="font-heading">Katalog PDF</h3><p class="text-3xl font-bold mt-3">Rp300.000</p><p>Maks. 8 halaman siap kirim. Tambahan Rp35.000/halaman. 4 hari kerja, revisi 2x.</p></article>
+<article class="ekspor-card"><h3 class="font-heading">Profesional Logo</h3><p class="text-3xl font-bold mt-3">Rp300.000</p><p>2 konsep, makna logo, mockup, kartu nama. 2 hari kerja, revisi 3x.</p></article>
+</div><div class="ekspor-bundle"><h3 class="font-heading">Paket Lengkap Ekspor — Rp1.990.000</h3><p>Semua komponen, 14 hari kerja bertahap. Pengecualian: virtual office, izin khusus, foto produk, cetak, HAKI.</p><p class="mt-4"><a class="underline font-bold" href="layanan/paket-ekspor.html">Lihat rincian Paket Ekspor</a> · <a class="underline font-bold" href="https://fastwork.id/user/temumaps/business-71889441" target="_blank" rel="noopener">Order di Fastwork</a></p></div>
 </div></section><section id="portofolio" class="py-20 bg-white border-y border-brand-border scroll-mt-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -664,11 +653,13 @@
                 </p>
             </div>
 
+            <!-- Filter Portofolio -->
+            <div class="portfolio-filter" role="group" aria-label="Filter portofolio"><button type="button" data-filter="semua" aria-pressed="true">Semua</button><button type="button" data-filter="website" aria-pressed="false">Website</button><button type="button" data-filter="maps" aria-pressed="false">Google Maps</button><button type="button" data-filter="preview" aria-pressed="false">Preview</button></div><script>document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');var f=b.dataset.filter;document.querySelectorAll('#portofolio article').forEach(function(a){a.style.display=(f==='semua'||a.dataset.cat===f)?'':'none'})})});</script>
             <!-- Grid Portofolio -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
                 <!-- Project Baru: Temumaps -->
-                <div class="portfolio-filter" role="group" aria-label="Filter portofolio"><button type="button" data-filter="semua" aria-pressed="true">Semua</button><button type="button" data-filter="website" aria-pressed="false">Website</button><button type="button" data-filter="maps" aria-pressed="false">Google Maps</button><button type="button" data-filter="preview" aria-pressed="false">Preview</button></div><script>document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');var f=b.dataset.filter;document.querySelectorAll('#portofolio article').forEach(function(a){a.style.display=(f==='semua'||a.dataset.cat===f)?'':'none'})})});</script><article data-cat="website" class="card card-hover rounded-2xl overflow-hidden group flex flex-col justify-between">
+                <article data-cat="website" class="card card-hover rounded-2xl overflow-hidden group flex flex-col justify-between">
                     <div>
                         <div class="relative overflow-hidden aspect-[16/10]">
                             <img src="https://temumaps.my.id/portofolio-temumaps.jpg" alt="Tampilan website Temumaps — Spesialis Google Maps" class="w-full h-full object-cover" loading="lazy" width="1280" height="800">
@@ -1502,6 +1493,6 @@
         }
     })();
     </script>
-    <nav class="bottom-nav" aria-label="Navigasi bawah"><a href="#">Beranda</a><a href="layanan/paket-ekspor.html">Ekspor</a><a href="#portofolio">Portofolio</a><a href="https://wa.me/628815437424">WhatsApp</a></nav><script src="/assets/bot.js" defer></script>
+    <nav class="bottom-nav" aria-label="Navigasi bawah"><a href="#">Beranda</a><a href="layanan/paket-ekspor.html">Ekspor</a><a href="#portofolio">Portofolio</a><a href="https://wa.me/628815437424">WhatsApp</a></nav><script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var el=document.querySelector('[data-split-reveal]');if(!el)return;var i=0;function walk(n){Array.from(n.childNodes).forEach(function(c){if(c.nodeType===3){var frag=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){frag.appendChild(document.createTextNode(' '));return}var outer=document.createElement('span');outer.className='split-word';var inner=document.createElement('span');inner.style.setProperty('--i',i++);inner.textContent=w;outer.appendChild(inner);frag.appendChild(outer)});n.replaceChild(frag,c)}else if(c.nodeType===1&&c.tagName!=='BR'){walk(c)}})}walk(el);requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('split-in')})});setTimeout(function(){el.querySelectorAll('.split-word>span').forEach(function(x){x.style.opacity='1';x.style.transform='none'})},1800)})();</script><script src="/assets/bot.js" defer></script>
 </body>
 </html>

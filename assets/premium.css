@@ -35,3 +35,46 @@ footer{background:var(--navy)!important;color:#dbe7f5!important}footer a{color:#
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 header .font-heading{color:#fff!important}main>section:first-child .card .text-brand-secondary,main>section:first-child .card .text-brand-mutedfg{color:#526174!important}main>section:first-child .card .text-brand-primary{color:#0d2a4a!important}
+
+/* Revisi 22 Des: filter, kontras keunggulan, kartu ekspor, pembatas */
+main>section{border-top:1px solid rgba(201,154,60,.35)!important;border-bottom:0!important}
+main>section:first-child{border-top:0!important}
+#proof{padding-top:2.5rem!important;padding-bottom:2.5rem!important}
+.portfolio-filter{display:flex!important;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0 auto 2rem;max-width:720px}
+.portfolio-filter button{height:44px!important;min-height:44px!important;padding:0 20px!important;font-size:14px;line-height:1;background:#fff!important;color:var(--navy2)!important;border:1.5px solid rgba(13,42,74,.35)!important;border-radius:999px!important;cursor:pointer;transition:background-color 150ms,color 150ms,border-color 150ms}
+.portfolio-filter button:hover{border-color:var(--gold)!important;color:#8a5f10!important}
+.portfolio-filter button[aria-pressed="true"]{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+#keunggulan .card{background:var(--navy2)!important;border:1px solid rgba(240,198,109,.28)!important;box-shadow:none}
+#keunggulan .card h4{color:#fff!important}
+#keunggulan .card p{color:#c9d8ec!important}
+#keunggulan .card svg{color:var(--gold2)!important}
+#keunggulan .text-brand-accent{color:var(--gold2)!important}
+#keunggulan>div>div>div:first-child .inline-flex{background:rgba(240,198,109,.12)!important;border-color:rgba(240,198,109,.45)!important;color:var(--gold2)!important}
+#paket-ekspor .ekspor-grid{align-items:stretch}
+#paket-ekspor .ekspor-card{background:#fff;border:1px solid rgba(154,107,22,.28);border-top:4px solid var(--gold);border-radius:16px;padding:26px 28px;box-shadow:0 14px 34px rgba(7,24,46,.09);display:flex;flex-direction:column;gap:6px;height:100%}
+#paket-ekspor .ekspor-card h3{color:var(--navy2)!important;margin:0}
+#paket-ekspor .ekspor-card .text-3xl{color:#8a5f10!important;margin:4px 0!important}
+#paket-ekspor .ekspor-card p:last-child{color:var(--muted);line-height:1.65;margin:0}
+#paket-ekspor .ekspor-bundle{margin-top:20px;padding:28px;border-radius:16px;background:var(--navy);color:#e8eff8;border:1px solid rgba(240,198,109,.4);box-shadow:0 18px 44px rgba(7,24,46,.22)}
+#paket-ekspor .ekspor-bundle h3{color:var(--gold2)!important;margin:0 0 8px}
+#paket-ekspor .ekspor-bundle p{color:#c9d8ec;line-height:1.65}
+#paket-ekspor .ekspor-bundle a{color:#fff}
+@media(max-width:640px){.portfolio-filter{justify-content:flex-start}.portfolio-filter button{padding:0 16px!important}#paket-ekspor .ekspor-card{padding:22px}}
+.split-word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.split-word>span{display:inline-block;transform:translateY(110%);opacity:0;animation:splitReveal .7s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i)*70ms)}
+@keyframes splitReveal{to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.split-word>span{animation:none!important;transform:none!important;opacity:1!important}}
+.portfolio-filter{margin-left:auto!important;margin-right:auto!important}
+#paket-ekspor .ekspor-grid{gap:20px!important}
+.split-word>span{animation:none;transform:translateY(110%);opacity:0;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .7s;transition-delay:calc(var(--i)*70ms)}
+.split-in .split-word>span{transform:translateY(0);opacity:1}
+.marker,main h2 .text-brand-accent{background-image:linear-gradient(transparent 64%,rgba(240,198,109,.5) 64%,rgba(240,198,109,.5) 94%,transparent 94%);padding:0 .08em;border-radius:2px}
+#keunggulan h2 .text-brand-accent{background-image:linear-gradient(transparent 64%,rgba(201,154,60,.45) 64%,rgba(201,154,60,.45) 94%,transparent 94%)}
+@media(prefers-reduced-motion:reduce){.split-word>span{transition:none!important;transform:none!important;opacity:1!important}}
+main>section:first-child h1 .split-word>span{color:inherit}
+.marker{background-image:none!important}
+.marker .split-word>span{background-image:linear-gradient(transparent 64%,rgba(240,198,109,.45) 64%,rgba(240,198,109,.45) 94%,transparent 94%);padding:0 .06em}
+main>section:first-child h1>.split-word{color:#fff!important}
+main>section:first-child h1 .marker .split-word{color:var(--gold2)!important}
+main>section:first-child h1>.split-word>span{color:#fff!important}
+main>section:first-child h1 .marker .split-word>span{color:var(--gold2)!important}
