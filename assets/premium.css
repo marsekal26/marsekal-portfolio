@@ -168,3 +168,9 @@ main>section:first-child p{max-width:680px;text-wrap:pretty}
 #vanta-hero{background:radial-gradient(circle at 85% 15%,rgba(244,114,182,.35),transparent 34%),radial-gradient(circle at 10% 90%,rgba(220,38,38,.16),transparent 30%),#e7f6ec;opacity:.9}#vanta-hero canvas{opacity:.55}
 
 .gsap-word{display:inline-block;will-change:transform,opacity}
+
+/* Lenis smooth scroll */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
