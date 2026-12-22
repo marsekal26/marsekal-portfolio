@@ -61,7 +61,6 @@
             border-bottom: 1px solid var(--hairline) !important;
         }
         /* Hero: no drawn scenery / shader canvas on a service page */
-        #hero-3d-canvas { display: none; }
         /* Hairline column grid on paper + cream sections */
         main > section {
             background-image: linear-gradient(to right, var(--hairline) 1px, transparent 1px);
@@ -182,7 +181,7 @@
 }
 </script>
 
-    <link rel="stylesheet" href="/assets/bot.css?v=20261222f"><link rel="stylesheet" href="assets/premium.css?v=20261222i">
+    <link rel="stylesheet" href="/assets/bot.css?v=20261222f"><link rel="stylesheet" href="assets/premium.css?v=20261222j">
 <style id="app-shell-2026">
 @media(max-width:768px){body{max-width:480px;margin:0 auto;box-shadow:0 0 0 1px rgba(27,24,20,.12);padding-bottom:76px}header{max-width:480px;margin:0 auto}.bottom-nav{display:flex!important}}
 .bottom-nav{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);z-index:60;background:#1D1814;color:#FFF4E6;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
@@ -263,8 +262,8 @@
 
     <!-- HERO SECTION -->
     <section class="relative pt-12 pb-16 md:pt-20 md:pb-24 overflow-hidden bg-brand-background scroll-mt-24">
-        <!-- 3D ringan: canvas constellation (dekoratif; disembunyikan bila reduced-motion / WebGL tidak tersedia) -->
-        <canvas id="hero-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+        <!-- Vanta NET dekoratif; fallback mint/pink bila CDN/WebGL gagal atau reduced-motion -->
+        <div id="vanta-hero" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
@@ -1342,145 +1341,44 @@
         }
     </script>
 
-    <!-- Three.js (pinned UMD r149, jsdelivr) — hanya untuk constellation hero -->
-    <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" integrity="sha384-RRHfJ6w1mTlKUBMYT/hvnRiOzEB/vyRV3DrQOseb6oYfvaZSfdd0byS4bHps0k2R" crossorigin="anonymous" referrerpolicy="no-referrer" fetchpriority="low"></script>
     <script>
-    (function () {
-        'use strict';
-
-        /* 3D RINGAN — hero constellation + tilt kartu.
-           Semua di dalam guard: bila reduced-motion / WebGL tidak ada /
-           CDN gagal, halaman tetap jalan normal tanpa error. */
-        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var finePointer = window.matchMedia('(pointer: fine)').matches;
-
-        /* ---------- 1. Hero constellation (Three.js) ---------- */
-        var canvas = document.getElementById('hero-3d-canvas');
-        if (canvas && !reduceMotion && typeof THREE !== 'undefined') {
-            try {
-                initConstellation(canvas);
-            } catch (e) {
-                canvas.style.display = 'none';
-            }
-        } else if (canvas) {
-            canvas.style.display = 'none';
-        }
-
-        function initConstellation(canvas) {
-            var hero = canvas.closest('section');
-            var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-            var scene = new THREE.Scene();
-            var camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
-            camera.position.z = 14;
-
-            var NODE_COUNT = window.innerWidth < 768 ? 48 : 80;
-            var AREA = { x: 18, y: 10, z: 4 };
-            var positions = new Float32Array(NODE_COUNT * 3);
-            var velocities = [];
-            for (var i = 0; i < NODE_COUNT; i++) {
-                positions[i * 3] = (Math.random() - 0.5) * AREA.x * 2;
-                positions[i * 3 + 1] = (Math.random() - 0.5) * AREA.y * 2;
-                positions[i * 3 + 2] = (Math.random() - 0.5) * AREA.z * 2;
-                velocities.push({
-                    x: (Math.random() - 0.5) * 0.008,
-                    y: (Math.random() - 0.5) * 0.008,
-                    z: (Math.random() - 0.5) * 0.004
-                });
-            }
-            var pointsGeo = new THREE.BufferGeometry();
-            pointsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-            var pointsMat = new THREE.PointsMaterial({ color: 0x0F172A, size: 0.14, transparent: true, opacity: 0.55, sizeAttenuation: true });
-            scene.add(new THREE.Points(pointsGeo, pointsMat));
-
-            /* Garis penghubung antar node yang berdekatan */
-            var MAX_DIST = 3.4;
-            var maxLines = NODE_COUNT * 6;
-            var linePositions = new Float32Array(maxLines * 6);
-            var lineGeo = new THREE.BufferGeometry();
-            lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
-            var lineMat = new THREE.LineBasicMaterial({ color: 0x0369A1, transparent: true, opacity: 0.28 });
-            scene.add(new THREE.LineSegments(lineGeo, lineMat));
-
-            var mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-            var running = true;
-            var visible = true;
-
-            function resize() {
-                var w = hero.clientWidth, h = hero.clientHeight;
-                if (!w || !h) return;
-                renderer.setSize(w, h, false);
-                camera.aspect = w / h;
-                camera.position.z = camera.aspect < 1 ? 20 : 14;
-                camera.updateProjectionMatrix();
-            }
-            resize();
-            var resizeTimer;
-            window.addEventListener('resize', function () {
-                clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(resize, 150);
-            });
-
-            hero.addEventListener('pointermove', function (e) {
-                var r = hero.getBoundingClientRect();
-                mouse.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-                mouse.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
-            });
-            hero.addEventListener('pointerleave', function () { mouse.tx = 0; mouse.ty = 0; });
-
-            if ('IntersectionObserver' in window) {
-                new IntersectionObserver(function (entries) {
-                    visible = entries[0].isIntersecting;
-                }, { threshold: 0 }).observe(hero);
-            }
-            document.addEventListener('visibilitychange', function () {
-                running = !document.hidden;
-            });
-
-            function tick() {
-                requestAnimationFrame(tick);
-                if (!running || !visible || reduceMotion) return;
-                mouse.x += (mouse.tx - mouse.x) * 0.04;
-                mouse.y += (mouse.ty - mouse.y) * 0.04;
-                var pos = pointsGeo.attributes.position.array;
-                for (var i = 0; i < NODE_COUNT; i++) {
-                    pos[i * 3] += velocities[i].x;
-                    pos[i * 3 + 1] += velocities[i].y;
-                    pos[i * 3 + 2] += velocities[i].z;
-                    if (pos[i * 3] > AREA.x || pos[i * 3] < -AREA.x) velocities[i].x *= -1;
-                    if (pos[i * 3 + 1] > AREA.y || pos[i * 3 + 1] < -AREA.y) velocities[i].y *= -1;
-                    if (pos[i * 3 + 2] > AREA.z || pos[i * 3 + 2] < -AREA.z) velocities[i].z *= -1;
-                }
-                pointsGeo.attributes.position.needsUpdate = true;
-                var li = 0;
-                for (var a = 0; a < NODE_COUNT && li < maxLines; a++) {
-                    for (var b = a + 1; b < NODE_COUNT && li < maxLines; b++) {
-                        var dx = pos[a * 3] - pos[b * 3];
-                        var dy = pos[a * 3 + 1] - pos[b * 3 + 1];
-                        var dz = pos[a * 3 + 2] - pos[b * 3 + 2];
-                        if (dx * dx + dy * dy + dz * dz < MAX_DIST * MAX_DIST) {
-                            linePositions[li * 6] = pos[a * 3];
-                            linePositions[li * 6 + 1] = pos[a * 3 + 1];
-                            linePositions[li * 6 + 2] = pos[a * 3 + 2];
-                            linePositions[li * 6 + 3] = pos[b * 3];
-                            linePositions[li * 6 + 4] = pos[b * 3 + 1];
-                            linePositions[li * 6 + 5] = pos[b * 3 + 2];
-                            li++;
-                        }
-                    }
-                }
-                lineGeo.setDrawRange(0, li * 2);
-                lineGeo.attributes.position.needsUpdate = true;
-                /* Parallax ringan mengikuti mouse */
-                scene.rotation.y = mouse.x * 0.08;
-                scene.rotation.x = -mouse.y * 0.06;
-                renderer.render(scene, camera);
-            }
-            tick();
-        }
-
-        /* ---------- 2. Tilt 3D kartu (hanya pointer halus / mouse) ---------- */
+    (function(){'use strict';
+      var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var finePointer=window.matchMedia('(pointer: fine)').matches;
+      var hero=document.getElementById('vanta-hero');
+      var effect=null,loading=false,visible=true;
+      function destroy(){if(effect){try{effect.destroy()}catch(e){}effect=null}}
+      function init(){
+        if(!hero||reduceMotion||effect||loading||!visible||document.hidden)return;
+        if(navigator.connection&&navigator.connection.saveData)return;
+        if(window.VANTA&&window.THREE){start();return}
+        loading=true;
+        var three=document.createElement('script');
+        three.src='https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js';
+        three.onload=function(){
+          var vanta=document.createElement('script');
+          vanta.src='https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js';
+          vanta.onload=function(){loading=false;start()};
+          vanta.onerror=function(){loading=false};
+          document.head.appendChild(vanta);
+        };
+        three.onerror=function(){loading=false};
+        document.head.appendChild(three);
+      }
+      function start(){
+        if(effect||!visible||document.hidden||!window.VANTA||!window.THREE)return;
+        try{
+          effect=window.VANTA.NET({el:hero,THREE:window.THREE,mouseControls:true,touchControls:false,gyroControls:false,minHeight:200,minWidth:200,scale:1,scaleMobile:0.75,color:0xd81b60,backgroundColor:0xe7f6ec,points:window.innerWidth<768?7:10,maxDistance:18,spacing:17,showDots:true});
+          hero.classList.add('vanta-on');
+        }catch(e){destroy();hero.classList.remove('vanta-on')}
+      }
+      if(hero&&!reduceMotion){
+        if('IntersectionObserver' in window){
+          new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible){init()}else{destroy()}},{threshold:0.05}).observe(hero);
+        }else{init()}
+        document.addEventListener('visibilitychange',function(){if(document.hidden){destroy()}else{init()}});
+      }
+        /* Tilt 3D kartu (hanya pointer halus / mouse) ---------- */
         if (!reduceMotion && finePointer) {
             var cards = document.querySelectorAll('#layanan article, #portofolio article');
             cards.forEach(function (card) {
