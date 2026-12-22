@@ -657,12 +657,12 @@
             </div>
 
             <!-- Filter Portofolio -->
-            <div class="portfolio-filter" role="group" aria-label="Filter portofolio"><button type="button" data-filter="semua" aria-pressed="true">Semua</button><button type="button" data-filter="website" aria-pressed="false">Website</button><button type="button" data-filter="maps" aria-pressed="false">Google Maps</button><button type="button" data-filter="preview" aria-pressed="false">Preview</button></div><script>document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');var f=b.dataset.filter;document.querySelectorAll('#portofolio article').forEach(function(a){a.style.display=(f==='semua'||a.dataset.cat===f)?'':'none'})})});</script>
+            <div class="portfolio-filter" role="group" aria-label="Filter portofolio"><button type="button" data-filter="semua" aria-pressed="true">Semua</button><button type="button" data-filter="website" aria-pressed="false">Website</button><button type="button" data-filter="maps" aria-pressed="false">Google Maps</button></div><script>document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');var f=b.dataset.filter;document.querySelectorAll('#portofolio article').forEach(function(a){a.style.display=(f==='semua'||(a.dataset.cat||'').split(' ').includes(f))?'':'none'})})});</script>
             <!-- Grid Portofolio -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
                 <!-- Project Baru: Temumaps -->
-                <article data-cat="website" class="card card-hover rounded-2xl overflow-hidden group flex flex-col justify-between">
+                <article data-cat="website maps" class="card card-hover rounded-2xl overflow-hidden group flex flex-col justify-between">
                     <div>
                         <div class="relative overflow-hidden aspect-[16/10]">
                             <img src="https://temumaps.my.id/portofolio-temumaps.jpg" alt="Tampilan website Temumaps — Spesialis Google Maps" class="w-full h-full object-cover" loading="lazy" width="1280" height="800">
@@ -797,7 +797,7 @@
                 </article>
 
                 <!-- Project Baru: Bimbel Rumah Pintar -->
-                <article data-cat="website" class="card card-hover rounded-2xl overflow-hidden group flex flex-col justify-between">
+                <article data-cat="website maps" class="card card-hover rounded-2xl overflow-hidden group flex flex-col justify-between">
                     <div>
                         <div class="relative overflow-hidden aspect-[16/10]">
                             <img src="https://temumaps.my.id/portofolio-bimbel.jpg" alt="Tampilan website Bimbel Rumah Pintar dengan foto asli kegiatan belajar" class="w-full h-full object-cover" loading="lazy" width="1280" height="800">
@@ -824,7 +824,7 @@
                 </article>
 
                 <!-- Project 1: Nevalis Group -->
-                <article data-cat="website" class="card card-hover rounded-2xl overflow-hidden group flex flex-col justify-between">
+                <article data-cat="website maps" class="card card-hover rounded-2xl overflow-hidden group flex flex-col justify-between">
                     <div>
                         <div class="relative overflow-hidden aspect-[16/10]">
                             <img src="assets/portofolio-nevalis.jpg" alt="Konsultan pajak memeriksa dokumen pajak dan laporan keuangan di atas meja kerja" class="w-full h-full object-cover" loading="lazy" width="1200" height="500">
