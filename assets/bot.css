@@ -173,11 +173,11 @@
 @media (max-width: 640px) {
     .mid-bot-launcher {
         right: 1.25rem;
-        bottom: calc(1.25rem + env(safe-area-inset-bottom));
+        bottom: calc(92px + env(safe-area-inset-bottom));
     }
     .mid-bot-panel {
         left: 0.75rem; right: 0.75rem; width: auto; max-width: none;
-        bottom: calc(5.5rem + env(safe-area-inset-bottom));
+        bottom: calc(160px + env(safe-area-inset-bottom));
         height: min(560px, calc(100dvh - 6.75rem));
     }
     .mid-bot-launcher .mid-bot-tip { display: none; }
