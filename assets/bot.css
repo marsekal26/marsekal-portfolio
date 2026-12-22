@@ -1,9 +1,9 @@
 /* Asisten Virtual Marsekal ID — Wayfarer system (parchment / ink / terracotta).
    Rule-based FAQ bot, no backend. Sits stacked above the floating WhatsApp button. */
 .mid-bot {
-    --mb-paper: #F4EBDD; --mb-cream: #FFF4E6; --mb-ink: #1B1814;
-    --mb-soft: #656058; --mb-terra: #A4461F; --mb-wa: #25D366;
-    --mb-hairline: rgba(27, 24, 20, 0.14);
+    --mb-paper: #E9FBF1; --mb-cream: #FFFFFF; --mb-ink: #054F31;
+    --mb-soft: #52665E; --mb-terra: #C81E1E; --mb-wa: #25D366;
+    --mb-hairline: rgba(6, 118, 71, 0.20);
     --mb-ease: cubic-bezier(0.22, 1, 0.36, 1);
     font-family: 'Figtree', 'Helvetica Neue', Arial, sans-serif;
     color: var(--mb-ink);
@@ -85,7 +85,7 @@
 .mid-bot-msgs {
     flex: 1; overflow-y: auto; padding: 16px;
     display: flex; flex-direction: column; gap: 10px;
-    scrollbar-color: #B9A888 var(--mb-paper); scrollbar-width: thin;
+    scrollbar-color: #67C99A var(--mb-paper); scrollbar-width: thin;
 }
 .mid-bot-row { display: flex; }
 .mid-bot-row.mid-bot-user { justify-content: flex-end; }

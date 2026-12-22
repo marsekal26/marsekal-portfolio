@@ -81,3 +81,63 @@ main>section:first-child h1 .marker .split-word>span{color:var(--gold2)!importan
 .lottie-fitur{width:76px;height:76px;margin:4px 0 2px}
 .lottie-fitur svg{width:100%;height:100%}
 .lottie-fallback{width:56px;height:56px;color:var(--gold2)}
+
+/* Palet cerah 22 Des: hijau, putih, pink, merah */
+:root{--green:#067647;--green-dark:#054f31;--green-ink:#123d2b;--mint:#e9fbf1;--pink:#ffd9e8;--pink-soft:#fff1f6;--red:#c81e1e;--red-dark:#9f1239;--ink:#17352b;--muted:#52665e;--paper:#ffffff;--cream:#fff7fa;--line:rgba(6,118,71,.18)}
+body{background:#fff!important;color:var(--ink)!important}
+::selection{background:var(--pink);color:var(--green-ink)}
+header{background:rgba(255,255,255,.98)!important;color:var(--green-ink)!important;border-bottom:3px solid var(--green)!important;box-shadow:0 8px 28px rgba(6,118,71,.10)}
+header a,header button,header .font-heading{color:var(--green-ink)!important}
+header .text-brand-accent{color:var(--red)!important}header .text-brand-mutedfg{color:var(--muted)!important}
+header .bg-brand-primary{background:var(--red)!important;color:#fff!important}header .bg-brand-primary span{color:#fff!important}
+#mobileMenu{background:var(--mint)!important}
+main>section{border-top:1px solid rgba(6,118,71,.16)!important}
+main>section:first-child{background:radial-gradient(circle at 90% 8%,rgba(255,182,213,.75),transparent 34%),radial-gradient(circle at 8% 92%,rgba(167,243,208,.8),transparent 36%),linear-gradient(135deg,#fff 0%,var(--mint) 58%,var(--pink-soft) 100%)!important;color:var(--green-ink);border-top:0!important}
+main>section:first-child h1,main>section:first-child h1>.split-word,main>section:first-child h1>.split-word>span{color:var(--green-ink)!important}
+main>section:first-child h1 .marker .split-word,main>section:first-child h1 .marker .split-word>span,main>section:first-child h1 span{color:var(--red)!important}
+main>section:first-child p,main>section:first-child .text-brand-secondary,main>section:first-child .text-brand-mutedfg{color:#40594f!important}
+main>section:first-child .text-brand-accent{color:var(--red)!important}
+main>section:first-child img{border-color:#fff;box-shadow:0 28px 70px rgba(6,118,71,.22)}
+main>section:first-child .card{background:rgba(255,255,255,.97);box-shadow:0 24px 60px rgba(6,118,71,.16)}
+main>section:first-child .card .text-brand-secondary,main>section:first-child .card .text-brand-mutedfg{color:var(--muted)!important}
+main>section:first-child .card .text-brand-primary{color:var(--green-ink)!important}
+.btn-primary{background:var(--red)!important;color:#fff!important;box-shadow:0 12px 28px rgba(200,30,30,.24)}
+.btn-primary:hover{background:var(--red-dark)!important}
+.btn-secondary{color:var(--green-dark)!important;border-color:var(--green)!important;background:#fff!important}
+.btn-secondary:hover{background:var(--mint)!important}
+.card{background:#fff!important;border-color:var(--line)!important;box-shadow:0 14px 36px rgba(6,118,71,.09)}
+.card-hover:hover{box-shadow:0 24px 55px rgba(6,118,71,.16)!important;border-color:rgba(200,30,30,.45)!important}
+main h2.font-heading,main h3.font-heading{color:var(--green-ink)}
+.text-brand-primary,.text-brand-foreground{color:var(--green-ink)!important}
+.text-brand-secondary,.text-brand-mutedfg{color:var(--muted)!important}
+.text-brand-accent{color:var(--red)!important}.bg-brand-accent{background-color:var(--green)!important}
+.bg-brand-background{background-color:#fff!important}.bg-brand-muted{background-color:var(--mint)!important}
+.border-brand-border{border-color:var(--line)!important}
+#proof{background:var(--pink-soft)!important;border-bottom:1px solid rgba(200,30,30,.14)}
+#layanan{background:linear-gradient(180deg,#fff,var(--mint))!important}
+#keunggulan{background:linear-gradient(135deg,var(--green-dark),var(--green))!important;color:#fff}
+#keunggulan h2,#keunggulan h3{color:#fff!important}#keunggulan p{color:#dcfce7!important}
+#keunggulan .card{background:#fff!important;border:1px solid rgba(255,255,255,.65)!important;box-shadow:0 18px 42px rgba(0,0,0,.14)}
+#keunggulan .card h4{color:var(--green-ink)!important}#keunggulan .card p{color:var(--muted)!important}
+#keunggulan .card svg{color:var(--red)!important}#keunggulan .text-brand-accent{color:#ffb6d5!important}
+#keunggulan>div>div>div:first-child .inline-flex{background:rgba(255,217,232,.18)!important;border-color:rgba(255,217,232,.65)!important;color:#ffe4ef!important}
+#paket-ekspor{background:linear-gradient(135deg,var(--pink-soft),#fff 55%,var(--mint))!important}
+#paket-ekspor .ekspor-card{border-color:rgba(6,118,71,.22);border-top-color:var(--green);box-shadow:0 14px 34px rgba(6,118,71,.10)}
+#paket-ekspor .ekspor-card:nth-child(even){border-top-color:var(--red)}
+#paket-ekspor .ekspor-card h3{color:var(--green-ink)!important}
+#paket-ekspor .ekspor-card .text-3xl{color:var(--red)!important}
+#paket-ekspor .ekspor-bundle{background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;border-color:rgba(255,217,232,.7);box-shadow:0 18px 44px rgba(6,118,71,.24)}
+#paket-ekspor .ekspor-bundle h3{color:#ffd9e8!important}#paket-ekspor .ekspor-bundle p{color:#dcfce7}
+#portofolio{background:#fff!important}#portofolio img{box-shadow:0 16px 38px rgba(6,118,71,.14)}
+#testimoni{background:var(--mint)!important}#faq{background:var(--pink-soft)!important}
+.portfolio-filter button{background:#fff!important;color:var(--green-dark)!important;border-color:rgba(6,118,71,.45)!important}
+.portfolio-filter button:hover{border-color:var(--red)!important;color:var(--red)!important}
+.portfolio-filter button[aria-pressed="true"]{background:var(--green)!important;color:#fff!important;border-color:var(--green)!important}
+.status-badge{background:var(--pink)!important;color:#7f1d3d!important}
+footer{background:var(--green-dark)!important;color:#dcfce7!important}footer a{color:#fff!important}
+.bottom-nav{background:rgba(255,255,255,.98)!important;border-top:2px solid var(--green);box-shadow:0 -12px 34px rgba(6,118,71,.18)}
+.bottom-nav a{color:var(--green-dark)!important}.bottom-nav a[href*="wa.me"]{color:var(--red)!important}
+.marker .split-word>span,main h2 .text-brand-accent{background-image:linear-gradient(transparent 64%,rgba(255,182,213,.72) 64%,rgba(255,182,213,.72) 94%,transparent 94%)}
+#keunggulan h2 .text-brand-accent{background-image:linear-gradient(transparent 64%,rgba(200,30,30,.55) 64%,rgba(200,30,30,.55) 94%,transparent 94%)}
+.lottie-fallback{color:#ffd9e8}
+:focus-visible{outline:3px solid var(--red)!important;outline-offset:3px}
