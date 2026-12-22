@@ -162,3 +162,5 @@ main>section:first-child p{max-width:680px;text-wrap:pretty}
 .how-it-works{background:var(--mint);padding:80px 24px}.how-wrap{max-width:1024px;margin:auto}.how-wrap h2{color:var(--green-ink);margin:12px 0 32px}.how-wrap ol{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;padding:0;margin:0}.how-wrap li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}.how-wrap li strong{color:var(--green-ink);font-size:18px;line-height:28px}.how-wrap li span{color:var(--muted);font-size:14px;line-height:20px}
 @media(max-width:768px){main>section:first-child h1{font-size:36px!important;line-height:40px!important}.tagline-reveal{padding:64px 16px}.tagline-reveal p{font-size:30px;line-height:36px}.how-it-works{padding:64px 16px}.how-wrap h2{font-size:30px;line-height:36px}.how-wrap ol{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.tagline-word{opacity:1!important;transition:none!important}}
+
+.hero-services>*{min-width:0;overflow:hidden}.hero-services span{overflow-wrap:anywhere}.hero-stats>*{min-width:0}.hero-stats span{overflow-wrap:break-word}
