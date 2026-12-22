@@ -147,3 +147,18 @@ footer{background:var(--green-dark)!important;color:#dcfce7!important}footer a{c
 .split-word>span{transform:translateY(125%) rotate(2deg);opacity:0;filter:blur(3px);will-change:transform,opacity,filter}
 .split-in .split-word>span{transform:translateY(0) rotate(0);opacity:1;filter:blur(0)}
 @media(prefers-reduced-motion:reduce){.split-word>span{transition:none!important;transform:none!important;opacity:1!important;filter:none!important}}
+
+/* Landing page design skill 22 Des */
+body,h1,h2,h3,h4,h5,h6,.font-heading,button,input,textarea,select{font-family:Poppins,sans-serif!important;font-style:normal!important}
+.heading-1{font-size:60px;line-height:60px;font-weight:600}.heading-2{font-size:48px;line-height:48px;font-weight:600}.heading-3{font-size:36px;line-height:40px;font-weight:600}.caption-3{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;color:var(--red)}
+main>section:first-child{background:var(--mint)!important}
+main>section:first-child h1{max-width:680px;font-size:48px!important;line-height:48px!important;font-weight:600!important;text-wrap:balance}
+main>section:first-child p{max-width:680px;text-wrap:pretty}
+#layanan{background:#fff!important}#paket-ekspor{background:var(--pink-soft)!important}#keunggulan{background:var(--green-dark)!important}#paket-ekspor .ekspor-bundle{background:var(--green-dark)}
+.btn-primary,.btn-secondary{padding:8px 12px!important;border-radius:12px!important;transition:transform 500ms cubic-bezier(.22,1,.36,1),background-color 300ms cubic-bezier(.22,1,.36,1),color 300ms cubic-bezier(.22,1,.36,1)!important}
+.btn-primary:active,.btn-secondary:active,button:active{transform:scale(.98)}
+.card{border-radius:16px!important}.card-hover:hover{transform:translateY(-4px)}
+.tagline-reveal{background:#fff;padding:96px 24px}.tagline-wrap{max-width:680px;margin:auto}.tagline-reveal p{font-size:48px;line-height:48px;font-weight:600;color:var(--green-ink);text-wrap:balance;margin:0 0 32px}.tagline-word{opacity:.3;transition:opacity 500ms cubic-bezier(.22,1,.36,1),color 500ms cubic-bezier(.22,1,.36,1)}.tagline-word.active{opacity:1}.tagline-reveal .btn-primary{display:inline-flex;min-height:48px;align-items:center}
+.how-it-works{background:var(--mint);padding:80px 24px}.how-wrap{max-width:1024px;margin:auto}.how-wrap h2{color:var(--green-ink);margin:12px 0 32px}.how-wrap ol{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;padding:0;margin:0}.how-wrap li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}.how-wrap li strong{color:var(--green-ink);font-size:18px;line-height:28px}.how-wrap li span{color:var(--muted);font-size:14px;line-height:20px}
+@media(max-width:768px){main>section:first-child h1{font-size:36px!important;line-height:40px!important}.tagline-reveal{padding:64px 16px}.tagline-reveal p{font-size:30px;line-height:36px}.how-it-works{padding:64px 16px}.how-wrap h2{font-size:30px;line-height:36px}.how-wrap ol{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tagline-word{opacity:1!important;transition:none!important}}
