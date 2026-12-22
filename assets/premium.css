@@ -141,3 +141,9 @@ footer{background:var(--green-dark)!important;color:#dcfce7!important}footer a{c
 #keunggulan h2 .text-brand-accent{background-image:linear-gradient(transparent 64%,rgba(200,30,30,.55) 64%,rgba(200,30,30,.55) 94%,transparent 94%)}
 .lottie-fallback{color:#ffd9e8}
 :focus-visible{outline:3px solid var(--red)!important;outline-offset:3px}
+
+/* Split reveal jelas 22 Des: mulai saat hero terlihat, stagger lambat, replay saat scroll balik */
+.split-word{padding-bottom:.16em;margin-bottom:-.16em}
+.split-word>span{transform:translateY(125%) rotate(2deg);opacity:0;filter:blur(3px);will-change:transform,opacity,filter}
+.split-in .split-word>span{transform:translateY(0) rotate(0);opacity:1;filter:blur(0)}
+@media(prefers-reduced-motion:reduce){.split-word>span{transition:none!important;transform:none!important;opacity:1!important;filter:none!important}}
