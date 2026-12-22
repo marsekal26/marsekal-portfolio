@@ -174,3 +174,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .lenis.lenis-stopped{overflow:hidden}
+
+/* Label statistik mobile tidak patah tengah kata */
+.hero-stats .stat-label-line{display:block;white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none}
+@media(max-width:480px){.hero-stats{gap:4px!important}.hero-stats>div{padding-left:2px!important;padding-right:2px!important}.hero-stats .stat-label-long{font-size:8px;letter-spacing:-.04em}}
